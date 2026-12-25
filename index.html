@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="A tiny NES-inspired cave rescue game. Collect the crystals, dodge the lava, and escape.">
+  <title>Ember Run — 8-bit Cave Rescue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ember Run home"><span class="brand-mark">◆</span> PIXEL<span>ARCADE</span></a>
+      <div class="topbar-note"><span class="status-dot"></span> INSERT COIN · PRESS START</div>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle sound" title="Toggle sound">♫ <span>Sound on</span></button>
+    </header>
+
+    <section class="game-layout" aria-label="Ember Run game">
+      <aside class="side-panel left-panel">
+        <p class="eyebrow">ONE SCREEN<br>ONE BIG ESCAPE</p>
+        <div class="side-rule"></div>
+        <p class="side-copy">The old mine is waking up. Grab every ember crystal before the cave swallows the exit.</p>
+        <div class="mini-stat"><span class="stat-icon">✦</span><div><b>5</b><small>CRYSTALS</small></div></div>
+        <div class="mini-stat"><span class="stat-icon orange">▲</span><div><b>3</b><small>HEARTS</small></div></div>
+      </aside>
+
+      <section class="cabinet" aria-label="Game screen">
+        <div class="cabinet-top"><span>EMBER RUN <i>•</i> CAVE RESCUE</span><span class="build-tag">NES MODE</span></div>
+        <div class="screen-frame">
+          <canvas id="game" width="256" height="240" aria-label="Ember Run game screen" role="img"></canvas>
+          <div class="screen-scanlines" aria-hidden="true"></div>
+          <div class="screen-vignette" aria-hidden="true"></div>
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <div class="title-flare">✦ ✦ ✦</div>
+              <p class="overlay-kicker" id="overlayKicker">A PIXEL ARCADE ORIGINAL</p>
+              <h1 id="overlayTitle">EMBER<br><span>RUN</span></h1>
+              <p class="overlay-copy" id="overlayCopy">A little light goes a long way.</p>
+              <button class="start-button" id="startButton" type="button"><span>▶</span> START GAME</button>
+              <p class="overlay-hint" id="overlayHint">WASD / ARROWS TO MOVE</p>
+            </div>
+          </div>
+        </div>
+        <div class="cabinet-bottom">
+          <span class="cabinet-label">PLAYER 1</span>
+          <div class="cabinet-lights"><i></i><i></i><i></i></div>
+          <span class="cabinet-label right">198X • CAVE DISTRICT</span>
+        </div>
+      </section>
+
+      <aside class="side-panel right-panel">
+        <p class="eyebrow">HOW TO PLAY</p>
+        <div class="control-row"><div class="keycap">↑</div><span>MOVE<br><b>W A S D</b></span></div>
+        <div class="control-row"><div class="keycap wide">SPACE</div><span>QUICK<br><b>DASH</b></span></div>
+        <div class="side-rule"></div>
+        <p class="side-copy small">Collect all <span class="gold-text">5 crystals</span>, then reach the green exit. Avoid the lava and cave bats.</p>
+        <div class="best-score"><small>BEST RUN</small><strong id="bestScore">—</strong><span>CRYSTALS</span></div>
+      </aside>
+    </section>
+
+    <div class="mobile-controls" aria-label="Touch controls">
+      <div class="dpad">
+        <button data-dir="up" aria-label="Move up">▲</button>
+        <button data-dir="left" aria-label="Move left">◀</button>
+        <button data-dir="down" aria-label="Move down">▼</button>
+        <button data-dir="right" aria-label="Move right">▶</button>
+      </div>
+      <button class="dash-control" id="dashButton" aria-label="Dash">DASH<span>SPACE</span></button>
+    </div>
+
+    <footer class="footer"><span>BUILT FOR THE BRAVE <b>✦</b></span><span>NO CONTINUES NEEDED <b>✦</b> JUST ONE MORE TRY</span><span>© PIXEL ARCADE</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
