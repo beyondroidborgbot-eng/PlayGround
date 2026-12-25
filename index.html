@@ -11,7 +11,7 @@
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Ember Run home"><span class="brand-mark">◆</span> PIXEL<span>ARCADE</span></a>
+      <button class="brand" type="button" aria-label="Restart Ember Run" onclick="location.reload()"><span class="brand-mark">◆</span> PIXEL<span>ARCADE</span></button>
       <div class="topbar-note"><span class="status-dot"></span> INSERT COIN · PRESS START</div>
       <button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle sound" title="Toggle sound">♫ <span>Sound on</span></button>
     </header>
@@ -21,8 +21,8 @@
         <p class="eyebrow">ONE SCREEN<br>ONE BIG ESCAPE</p>
         <div class="side-rule"></div>
         <p class="side-copy">The old mine is waking up. Grab every ember crystal before the cave swallows the exit.</p>
-        <div class="mini-stat"><span class="stat-icon">✦</span><div><b>5</b><small>CRYSTALS</small></div></div>
-        <div class="mini-stat"><span class="stat-icon orange">▲</span><div><b>3</b><small>HEARTS</small></div></div>
+        <div class="mini-stat"><span class="stat-icon">✦</span><div><b id="crystalCount">0</b><small>CRYSTALS</small></div></div>
+        <div class="mini-stat"><span class="stat-icon orange">▲</span><div><b id="heartCount">3</b><small>HEARTS</small></div></div>
       </aside>
 
       <section class="cabinet" aria-label="Game screen">

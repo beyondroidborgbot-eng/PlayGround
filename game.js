@@ -11,6 +11,8 @@
   const bestNode = document.querySelector('#bestScore');
   const soundButton = document.querySelector('#soundToggle');
   const dashButton = document.querySelector('#dashButton');
+  const crystalCount = document.querySelector('#crystalCount');
+  const heartCount = document.querySelector('#heartCount');
   const W = 256, H = 240, TILE = 8, COLS = 32, ROWS = 30;
   const colors = { deep:'#101626', floor:'#20283a', floor2:'#252d3e', wall:'#444557', wallTop:'#696074', lava:'#dc563d', glow:'#ffad57', gold:'#ffd56e', mint:'#91e7a5' };
   const map = new Uint8Array(COLS * ROWS);
@@ -69,7 +71,7 @@
   function reset() {
     Object.assign(player, { x:21,y:57,hearts:3,invuln:0,dash:0,dashCooldown:0,crystals:0,step:0 });
     gems.forEach(g => g.taken = false); bat.x=175;bat.y=112;bat.phase=0;bat.stun=0;
-    particles=[]; elapsed=0; won=false; ended=false; started=true; overlay.classList.add('hidden'); tone(440,.08);
+    particles=[]; elapsed=0; won=false; ended=false; started=true; if(crystalCount)crystalCount.textContent='0'; if(heartCount)heartCount.textContent='3'; overlay.classList.add('hidden'); tone(440,.08);
   }
   function showEnd(isWin) {
     ended=true; started=false; won=isWin;
@@ -100,7 +102,7 @@
     const tile=tileAt(player.x,player.y);
     if(tile===2 && player.invuln===0){ damage(); }
     for(const gem of gems){
-      if(!gem.taken && Math.hypot(player.x-gem.x,player.y-gem.y)<8){gem.taken=true;player.crystals++;burst(gem.x,gem.y,colors.gold,10);tone(720+player.crystals*70,.1,'triangle');}
+      if(!gem.taken && Math.hypot(player.x-gem.x,player.y-gem.y)<8){gem.taken=true;player.crystals++;if(crystalCount)crystalCount.textContent=String(player.crystals);burst(gem.x,gem.y,colors.gold,10);tone(720+player.crystals*70,.1,'triangle');}
     }
     bat.phase+=dt*2.7; bat.stun=Math.max(0,bat.stun-dt);
     const targetX=player.x+Math.sin(bat.phase*.8)*24, targetY=player.y+Math.cos(bat.phase)*20;
@@ -111,7 +113,7 @@
     for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=25*dt;p.life-=dt;}
   }
   function damage(){
-    player.hearts--;player.invuln=1.35;burst(player.x,player.y,colors.orange,11);tone(115,.18,'sawtooth');
+    player.hearts--; if(heartCount)heartCount.textContent=String(player.hearts);player.invuln=1.35;burst(player.x,player.y,colors.orange,11);tone(115,.18,'sawtooth');
     player.x=21;player.y=57;
     if(player.hearts<=0) showEnd(false);
   }
