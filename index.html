@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101513" />
+  <title>N64 Text-to-ROM Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="N64 Builder home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-name">N64<span>BUILD</span></span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span> HOMEBREW WORKSPACE <span class="topbar-divider">/</span> <span class="topbar-muted">BUILD STATION 01</span></div>
+      <div class="topbar-right"><span class="version-tag">SDK <b>LIBDRAGON</b></span><button class="icon-button" id="workerSettings" title="Configure build worker" aria-label="Configure build worker">⚙</button></div>
+    </header>
+
+    <main>
+      <section class="hero-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> PROMPT-DRIVEN ROM WORKSHOP</div>
+          <h1>From idea to <span>cartridge.</span></h1>
+          <p class="hero-copy">Describe a game. Build a real N64 homebrew ROM with a remote MIPS toolchain.</p>
+        </div>
+        <div class="worker-pill" id="workerPill"><span class="status-light"></span><div><strong>Build worker</strong><small id="workerLabel">Not connected</small></div><button id="openWorker" aria-label="Set worker URL">Configure <span>↗</span></button></div>
+      </section>
+
+      <section class="workspace">
+        <div class="main-column">
+          <article class="panel studio-panel">
+            <div class="panel-heading">
+              <div class="heading-title"><span class="step-index">01</span><div><h2>Prompt studio</h2><p>Set the scene, then define your cartridge target.</p></div></div>
+              <span class="tiny-label">CONFIG STUDIO</span>
+            </div>
+            <div class="prompt-area-wrap">
+              <label for="prompt">GAME / SCENE PROMPT</label>
+              <textarea id="prompt" maxlength="1200" placeholder="Describe the game you want to build…" spellcheck="true">A rotating wireframe cube in a starfield with a bold title screen and D-pad movement.</textarea>
+              <div class="prompt-meta"><span><i class="spark-icon">✳</i> Be specific about visuals, controls &amp; game feel</span><span id="charCount">88 / 1200</span></div>
+            </div>
+            <div class="preset-row"><span class="field-label">QUICK START</span><button class="preset-chip active" data-prompt="A rotating wireframe cube in a starfield with a bold title screen and D-pad movement."><span class="chip-icon">◇</span> Wireframe demo</button><button class="preset-chip" data-prompt="A tiny kart races around a neon low-poly track. Use the D-pad to steer and A to boost."><span class="chip-icon">▰</span> Pocket racer</button><button class="preset-chip" data-prompt="A cozy platformer where a little robot hops between floating garden islands to collect stars."><span class="chip-icon">✦</span> Sky garden</button></div>
+            <div class="form-divider"></div>
+            <div class="section-caption"><span>CARTRIDGE CONFIGURATION</span><span class="caption-rule"></span></div>
+            <div class="config-grid">
+              <div class="field-group title-field"><label for="romTitle">ROM TITLE <span>20 ASCII CHAR MAX</span></label><div class="input-with-count"><input id="romTitle" value="STARFIELD DEMO" maxlength="20" autocomplete="off" /><span id="titleCount">14/20</span></div></div>
+              <div class="field-group"><label for="region">REGION</label><div class="select-wrap"><select id="region"><option value="NTSC">NTSC — North America</option><option value="PAL">PAL — Europe</option></select><span class="select-chevron">⌄</span></div></div>
+              <div class="field-group"><label for="tvStandard">TV STANDARD</label><div class="select-wrap"><select id="tvStandard"><option value="NTSC">NTSC 60 Hz</option><option value="PAL">PAL 50 Hz</option></select><span class="select-chevron">⌄</span></div></div>
+              <div class="field-group"><label for="format">OUTPUT FORMAT</label><div class="select-wrap"><select id="format"><option value="z64">.z64 — Big-endian</option></select><span class="select-chevron">⌄</span></div></div>
+            </div>
+            <div class="format-note"><span class="info-icon">i</span><span>Big-endian is the standard N64 ROM byte order. <b>.v64 byte-swap</b> is not enabled.</span></div>
+            <div class="action-row"><div class="build-hint"><span class="lock-icon">⌑</span> Worker required to compile a real ROM</div><button class="build-button" id="buildButton"><span class="button-orbit">✳</span> Build ROM <span class="button-arrow">↗</span></button></div>
+          </article>
+
+          <article class="panel pipeline-panel">
+            <div class="panel-heading compact-heading"><div class="heading-title"><span class="step-index">02</span><div><h2>Build pipeline</h2><p>Remote codegen, compile &amp; package stages.</p></div></div><span class="pipeline-status" id="pipelineStatus"><span class="status-light"></span> IDLE</span></div>
+            <div class="pipeline-track" id="pipelineTrack">
+              <div class="pipeline-stage" data-stage="prompt"><span class="stage-icon">⌕</span><span>Prompt</span></div><span class="track-line"></span>
+              <div class="pipeline-stage" data-stage="codegen"><span class="stage-icon">⌘</span><span>Codegen</span></div><span class="track-line"></span>
+              <div class="pipeline-stage" data-stage="compile"><span class="stage-icon">⌁</span><span>MIPS compile</span></div><span class="track-line"></span>
+              <div class="pipeline-stage" data-stage="crc"><span class="stage-icon">◈</span><span>Header CRC</span></div><span class="track-line"></span>
+              <div class="pipeline-stage" data-stage="package"><span class="stage-icon">▣</span><span>Packaging</span></div>
+            </div>
+            <details class="console" open>
+              <summary><span class="console-left"><span class="console-pulse"></span> BUILD CONSOLE <span class="console-tag">STDOUT / STDERR</span></span><span class="console-toggle">COLLAPSE <b>⌃</b></span></summary>
+              <div class="console-body" id="consoleBody" aria-live="polite"><div class="log-line"><span class="log-time">00:00:00</span><span class="log-info">Ready. Configure a build worker endpoint to compile your project.</span></div><div class="log-line"><span class="log-time">00:00:00</span><span class="log-dim">Expected API: POST /build → stream stage events + return ROM artifact metadata.</span></div></div>
+            </details>
+          </article>
+        </div>
+
+        <aside class="side-column">
+          <article class="panel result-panel" id="resultPanel">
+            <div class="panel-heading side-heading"><div><span class="step-index">03</span><h2>Build output</h2></div><span class="output-mark">.Z64</span></div>
+            <div class="output-empty" id="outputEmpty"><div class="cartridge-art"><div class="cart-top"><i></i><i></i><i></i><span>N64</span></div><div class="cart-label"><span class="cart-stars">✦ · ✦</span><strong>YOUR GAME<br />GOES HERE</strong><span>64-BIT CARTRIDGE</span></div><div class="cart-bottom"></div></div><p>Your compiled ROM will<br />appear here.</p><span class="not-a-rom">NO ROM GENERATED</span></div>
+            <div class="result-success hidden" id="resultSuccess">
+              <div class="success-banner"><span>✓</span><div><b>BUILD COMPLETE</b><small>Artifact verified by worker</small></div></div>
+              <div class="rom-file"><span class="file-icon">▤</span><div class="file-name"><b id="resultFilename">game.z64</b><small>NINTENDO 64 ROM IMAGE</small></div><span class="file-extension">Z64</span></div>
+              <div class="rom-stats"><div><span>FILE SIZE</span><b id="resultSize">—</b></div><div><span>REGION</span><b id="resultRegion">NTSC</b></div><div><span>CRC1</span><b id="resultCrc1">—</b></div><div><span>CRC2</span><b id="resultCrc2">—</b></div></div>
+              <div class="sdk-row"><span>TARGET SDK</span><b id="resultSdk">libdragon</b></div>
+              <a class="download-button" id="downloadButton" href="#" download><span>↓</span> Download .z64</a>
+              <p class="download-note">Signed link availability depends on your worker.</p>
+            </div>
+            <div class="worker-notice" id="workerNotice"><span class="notice-icon">!</span><div><b>Build worker not connected</b><p>Connect a trusted build service to enable compilation. No placeholder ROMs will be served.</p><button id="noticeConfigure">Configure worker <span>↗</span></button></div></div>
+          </article>
+
+          <article class="panel history-panel">
+            <div class="history-heading"><div><span class="history-icon">◷</span><h2>Build history</h2></div><button id="clearHistory" title="Clear build history">CLEAR</button></div>
+            <div class="history-list" id="historyList"><div class="history-empty"><span>▤</span><p>No builds yet</p><small>Your successful builds will be saved here.</small></div></div>
+          </article>
+          <div class="hardware-note"><span>ⓘ</span><p><b>Hardware note</b> — Flashcart playback requires a compatible CIC/IPL3, correct TV cable and region, and any controller pak assumptions made by the game. Test on hardware before distribution.</p></div>
+        </aside>
+      </section>
+      <footer><span>© 2025 N64 BUILD STATION</span><span>TOOLS FOR THE CARTRIDGE ERA <i>✳</i></span><a href="https://github.com/DragonMinded/libdragon" target="_blank" rel="noreferrer">LIBDRAGON DOCS ↗</a></footer>
+    </main>
+  </div>
+
+  <dialog id="workerDialog" class="worker-dialog"><form method="dialog" id="workerForm"><div class="dialog-header"><div><span class="eyebrow">REMOTE TOOLCHAIN</span><h2>Connect build worker</h2></div><button class="dialog-close" value="cancel" aria-label="Close">×</button></div><p>Point to your trusted build API. The service must accept a <code>POST /build</code> request and return a compiled ROM artifact. Keep this endpoint on a secure origin.</p><label for="workerUrl">BUILD API BASE URL</label><input id="workerUrl" type="url" placeholder="https://your-worker.example.com" autocomplete="url" /><div class="worker-api-hint"><b>Expected contract</b><code>POST /build</code><span>JSON body: prompt, title, region, tvStandard, format</span><span>Response: { status, filename, size, crc1, crc2, downloadUrl, source, sdk }</span></div><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveWorker" value="default">Save endpoint <span>→</span></button></div></form></dialog>
+  <dialog id="sourceDialog" class="source-dialog"><div class="dialog-header"><div><span class="eyebrow">GENERATED SOURCE</span><h2 id="sourceTitle">Build source</h2></div><button class="dialog-close" id="closeSource" aria-label="Close">×</button></div><pre id="sourcePreview"></pre><button class="secondary-button copy-button" id="copySource">Copy source</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
